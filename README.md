@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Paper Generator
 
-## Getting Started
+Instructor web app to create print-ready exam papers as **Legal-size PDFs**. Layout matches the Stars Academy template screenshots in `template-page-images/`.
 
-First, run the development server:
+## Features
+
+- Instructor sign-in (single role)
+- Branding profile: logo, academy name, 1–2 phones, multiple sessions
+- Profile gate before creating papers
+- Dynamic MCQs (4 options + answer bubbles)
+- Subjective questions with flexible sub-parts (`a`, `b`, …)
+- Shared blank answer lines per subjective question (default 3)
+- Multi-page PDF when content overflows
+- Rich text editor (bold/italic/underline/sub/sup)
+- **Visual Equation** button (MathLive) with snippet chips: fraction, integral, matrix, chemistry, etc. — no LaTeX required for normal use
+- Legacy `$...$` / `$$...$$` math in plain text still works; advanced “Show LaTeX” toggle available in the equation panel
+
+## Setup
 
 ```bash
+npm install
+npx prisma db push
+npm run db:seed
+npx playwright install chromium
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Default login
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Set in `.env` (see `.env.example`):
 
-## Learn More
+- Email: `instructor@local`
+- Password: `instructor123`
 
-To learn more about Next.js, take a look at the following resources:
+## Workflow
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Sign in
+2. Complete **Profile** (name, phone, at least one session; logo optional)
+3. **New paper** → enter class, subject, session, test time, questions
+4. Preview or **Download PDF** → print for students
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Student fields (Name, Father Name, Obtain Marks) stay blank on the PDF.
 
-## Deploy on Vercel
+## Stack
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Next.js (App Router) + TypeScript
+- Auth.js credentials
+- Prisma + SQLite (`prisma/dev.db`)
+- Playwright HTML → PDF
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Notes
+
+- Keep `Templet.docx` and `template-page-images/` as visual references.
+- Logo uploads go to `public/uploads/`.
+- For production later: switch Prisma to Postgres and set a strong `AUTH_SECRET`.
