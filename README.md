@@ -12,18 +12,21 @@ Instructor web app to create print-ready exam papers as **Legal-size PDFs**. Lay
 - Shared blank answer lines per subjective question (default 3)
 - Multi-page PDF when content overflows
 - Rich text editor (bold/italic/underline/sub/sup)
-- **Visual Equation** button (MathLive) with snippet chips: fraction, integral, matrix, chemistry, etc. — no LaTeX required for normal use
+- **Visual Equation** button (MathLive keyboard): fraction, integral, root, Greek, and more — no LaTeX required for normal use
 - Legacy `$...$` / `$$...$$` math in plain text still works; advanced “Show LaTeX” toggle available in the equation panel
 
 ## Setup
 
 ```bash
 npm install
+npm run db:local
 npx prisma db push
 npm run db:seed
 npx playwright install chromium
 npm run dev
 ```
+
+Local development uses a Prisma-ready MongoDB replica set on `127.0.0.1:27018`. Open `mongodb://127.0.0.1:27018` in Compass. Live/Vercel uses a MongoDB Atlas connection string in `DATABASE_URL`.
 
 Open [http://localhost:3000](http://localhost:3000).
 
@@ -47,11 +50,12 @@ Student fields (Name, Father Name, Obtain Marks) stay blank on the PDF.
 
 - Next.js (App Router) + TypeScript
 - Auth.js credentials
-- Prisma + SQLite (`prisma/dev.db`)
+- Prisma + MongoDB (local Compass / live Atlas)
 - Playwright HTML → PDF
 
 ## Notes
 
 - Keep `Templet.docx` and `template-page-images/` as visual references.
-- Logo uploads go to `public/uploads/`.
-- For production later: switch Prisma to Postgres and set a strong `AUTH_SECRET`.
+- Logo uploads are stored in MongoDB.
+- On Vercel set `DATABASE_URL` to the Atlas URI and use a strong `AUTH_SECRET`.
+- Prisma needs a MongoDB replica set. `npm run db:local` starts one on port `27018`. Atlas already provides a replica set.

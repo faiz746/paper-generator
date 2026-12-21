@@ -21,17 +21,19 @@ export async function middleware(req: NextRequest) {
     req,
     secret: process.env.AUTH_SECRET,
   });
+  const hasValidSession =
+    typeof token?.sub === "string" && /^[a-fA-F0-9]{24}$/.test(token.sub);
 
   const isPublic = publicPaths.some((p) => pathname.startsWith(p));
 
-  if (!token && !isPublic) {
+  if (!hasValidSession && !isPublic) {
     const url = req.nextUrl.clone();
     url.pathname = "/login";
     url.searchParams.set("callbackUrl", pathname);
     return NextResponse.redirect(url);
   }
 
-  if (token && pathname.startsWith("/login")) {
+  if (hasValidSession && pathname.startsWith("/login")) {
     const url = req.nextUrl.clone();
     url.pathname = "/";
     return NextResponse.redirect(url);

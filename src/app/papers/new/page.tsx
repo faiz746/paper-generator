@@ -12,14 +12,18 @@ export default async function NewPaperPage() {
   if (!profile?.profileComplete) redirect("/profile");
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">New paper</h1>
-        <p className="mt-1 text-sm text-zinc-600">
-          Fill MCQs and subjective questions, then download a Legal-size PDF.
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#1e4d8c]">
+          Paper builder
+        </p>
+        <h1 className="mt-1 text-3xl font-semibold tracking-tight">New paper</h1>
+        <p className="mt-2 text-sm text-[var(--muted)]">
+          Enter class details, add MCQs and subjective questions, then preview
+          or download a Legal-size PDF.
         </p>
       </div>
-      <div className="rounded-xl border border-zinc-200 bg-white p-6">
+      <div className="ui-card p-6">
         <PaperForm sessions={profile.sessions} />
       </div>
     </div>

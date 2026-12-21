@@ -48,10 +48,10 @@ function ToolbarButton({
       title={title}
       onMouseDown={(e) => e.preventDefault()}
       onClick={onClick}
-      className={`rounded px-2 py-1 text-xs font-semibold ${
+      className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
         active
-          ? "bg-zinc-900 text-white"
-          : "bg-white text-zinc-700 hover:bg-zinc-100"
+          ? "bg-[#1e4d8c] text-white"
+          : "bg-white text-[#334155] hover:bg-[#eef3fa]"
       }`}
     >
       {children}
@@ -217,15 +217,15 @@ export function RichTextEditor({
 
   if (!editor) {
     return (
-      <div className="rounded border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-400">
+      <div className="rounded-xl border border-[#d7d0c2] bg-white px-3 py-2 text-sm text-zinc-400">
         Loading editor…
       </div>
     );
   }
 
   return (
-    <div className="rounded border border-zinc-300 bg-white">
-      <div className="flex flex-wrap gap-1 border-b border-zinc-200 bg-zinc-50 px-2 py-1.5">
+    <div className="overflow-hidden rounded-xl border border-[#d7d0c2] bg-white shadow-[0_1px_0_rgba(255,255,255,0.8)] focus-within:border-[#1e4d8c] focus-within:shadow-[0_0_0_3px_rgba(30,77,140,0.12)]">
+      <div className="flex flex-wrap gap-1 border-b border-[#ece4d6] bg-[#f8f4ec] px-2 py-1.5">
         <ToolbarButton
           title="Bold"
           active={editor.isActive("bold")}

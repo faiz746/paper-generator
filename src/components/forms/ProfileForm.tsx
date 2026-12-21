@@ -98,89 +98,93 @@ export function ProfileForm({ initial }: Props) {
   return (
     <form onSubmit={onSubmit} className="space-y-6">
       {!initial.profileComplete ? (
-        <p className="rounded border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+        <p className="ui-alert border border-amber-200 bg-amber-50 text-amber-950">
           Complete your branding profile before creating papers. Required:
           academy name, at least one phone, and at least one session.
         </p>
       ) : null}
 
       {error ? (
-        <p className="rounded border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+        <p className="ui-alert border border-red-200 bg-red-50 text-red-700">
           {error}
         </p>
       ) : null}
       {message ? (
-        <p className="rounded border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
+        <p className="ui-alert border border-emerald-200 bg-emerald-50 text-emerald-800">
           {message}
         </p>
       ) : null}
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <label className="block text-sm font-medium text-zinc-700 sm:col-span-2">
+        <label className="ui-label sm:col-span-2">
           Academy name
           <input
-            className="mt-1 w-full rounded border border-zinc-300 px-3 py-2"
+            className="ui-input"
             value={academyName}
             onChange={(e) => setAcademyName(e.target.value)}
             required
           />
         </label>
-        <label className="block text-sm font-medium text-zinc-700">
+        <label className="ui-label">
           Phone 1
           <input
-            className="mt-1 w-full rounded border border-zinc-300 px-3 py-2"
+            className="ui-input"
             value={phone1}
             onChange={(e) => setPhone1(e.target.value)}
             required
           />
         </label>
-        <label className="block text-sm font-medium text-zinc-700">
+        <label className="ui-label">
           Phone 2 (optional)
           <input
-            className="mt-1 w-full rounded border border-zinc-300 px-3 py-2"
+            className="ui-input"
             value={phone2}
             onChange={(e) => setPhone2(e.target.value)}
           />
         </label>
       </div>
 
-      <div>
-        <p className="text-sm font-medium text-zinc-700">Logo</p>
-        <div className="mt-2 flex items-center gap-4">
+      <div className="rounded-2xl border border-[var(--line)] bg-white p-4">
+        <p className="ui-label">Logo</p>
+        <div className="mt-3 flex flex-wrap items-center gap-4">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={logoPath || "/assets/sample-logo.png"}
             alt="Logo preview"
-            className="h-16 w-16 rounded border border-zinc-200 object-contain bg-white"
+            className="h-20 w-20 rounded-2xl border border-[var(--line)] bg-[#faf7f1] object-contain p-1"
           />
-          <input
-            type="file"
-            accept="image/png,image/jpeg,image/webp"
-            onChange={async (e) => {
-              const file = e.target.files?.[0];
-              if (!file) return;
-              try {
-                await uploadLogo(file);
-              } catch (err) {
-                setError(err instanceof Error ? err.message : "Upload failed");
-              }
-            }}
-          />
+          <label className="ui-btn-ghost cursor-pointer">
+            Upload logo
+            <input
+              className="sr-only"
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              onChange={async (e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                try {
+                  await uploadLogo(file);
+                } catch (err) {
+                  setError(err instanceof Error ? err.message : "Upload failed");
+                }
+              }}
+            />
+          </label>
         </div>
       </div>
 
       <div>
-        <p className="text-sm font-medium text-zinc-700">Sessions</p>
+        <p className="ui-label">Sessions</p>
         <ul className="mt-2 space-y-2">
           {sessions.map((s) => (
             <li
               key={s.id}
-              className="flex items-center justify-between rounded border border-zinc-200 px-3 py-2 text-sm"
+              className="flex items-center justify-between rounded-xl border border-[var(--line)] bg-white px-3 py-2 text-sm"
             >
               <span>{s.label}</span>
               <button
                 type="button"
-                className="text-red-600 hover:underline"
+                className="ui-btn-danger"
                 onClick={() => removeSession(s.id)}
               >
                 Remove
@@ -188,31 +192,23 @@ export function ProfileForm({ initial }: Props) {
             </li>
           ))}
           {sessions.length === 0 ? (
-            <li className="text-sm text-zinc-500">No sessions yet.</li>
+            <li className="text-sm text-[var(--muted)]">No sessions yet.</li>
           ) : null}
         </ul>
         <div className="mt-3 flex gap-2">
           <input
-            className="flex-1 rounded border border-zinc-300 px-3 py-2 text-sm"
+            className="ui-input mt-0 flex-1"
             placeholder="e.g. Winter Session 2026-27"
             value={newSession}
             onChange={(e) => setNewSession(e.target.value)}
           />
-          <button
-            type="button"
-            onClick={addSession}
-            className="rounded border border-zinc-300 px-3 py-2 text-sm hover:bg-zinc-50"
-          >
+          <button type="button" onClick={addSession} className="ui-btn-ghost">
             Add
           </button>
         </div>
       </div>
 
-      <button
-        type="submit"
-        disabled={saving}
-        className="rounded bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-zinc-800 disabled:opacity-60"
-      >
+      <button type="submit" disabled={saving} className="ui-btn-primary">
         {saving ? "Saving…" : "Save profile"}
       </button>
     </form>

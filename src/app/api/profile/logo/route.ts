@@ -1,9 +1,29 @@
 import { NextResponse } from "next/server";
-import { mkdir, writeFile } from "fs/promises";
-import path from "path";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { ensureProfile } from "@/lib/profile";
+import { ensureProfile, logoSrcForProfile } from "@/lib/profile";
+
+export async function GET() {
+  const session = await auth();
+  if (!session?.user?.id) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  const profile = await prisma.profile.findUnique({
+    where: { userId: session.user.id },
+  });
+  if (!profile?.logoData || !profile.logoMime) {
+    return NextResponse.json({ error: "Logo not found" }, { status: 404 });
+  }
+
+  return new NextResponse(Buffer.from(profile.logoData), {
+    status: 200,
+    headers: {
+      "Content-Type": profile.logoMime,
+      "Cache-Control": "private, max-age=0, must-revalidate",
+    },
+  });
+}
 
 export async function POST(req: Request) {
   const session = await auth();
@@ -32,26 +52,18 @@ export async function POST(req: Request) {
     );
   }
 
-  const ext =
-    file.type === "image/png"
-      ? "png"
-      : file.type === "image/webp"
-        ? "webp"
-        : "jpg";
-
   const profile = await ensureProfile(session.user.id);
-  const dir = path.join(process.cwd(), "public", "uploads", session.user.id);
-  await mkdir(dir, { recursive: true });
-  const filename = `logo.${ext}`;
-  const abs = path.join(dir, filename);
   const bytes = Buffer.from(await file.arrayBuffer());
-  await writeFile(abs, bytes);
-
-  const logoPath = `/uploads/${session.user.id}/${filename}`;
-  await prisma.profile.update({
+  const updated = await prisma.profile.update({
     where: { id: profile.id },
-    data: { logoPath },
+    data: {
+      logoMime: file.type,
+      logoData: bytes,
+      logoPath: "/api/profile/logo",
+    },
   });
 
-  return NextResponse.json({ logoPath });
+  return NextResponse.json({
+    logoPath: logoSrcForProfile(updated),
+  });
 }

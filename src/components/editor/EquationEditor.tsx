@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { MathfieldElement } from "mathlive";
-import { MATH_SNIPPETS } from "@/lib/math-snippets";
 import "mathlive/static.css";
 import "mathlive/fonts.css";
 
@@ -42,7 +41,6 @@ export function EquationEditor({
       const { MathfieldElement } = await import("mathlive");
       if (cancelled || !hostRef.current) return;
 
-      // Ensure custom element is registered (side effect of import).
       void MathfieldElement;
 
       const mf = new MathfieldElement();
@@ -63,14 +61,18 @@ export function EquationEditor({
         setLatexDraft(mf.value);
       });
 
-      // Focus after mount
-      requestAnimationFrame(() => mf.focus());
+      requestAnimationFrame(() => {
+        mf.focus();
+        mf.executeCommand("showVirtualKeyboard");
+      });
     })();
 
     return () => {
       cancelled = true;
+      mfRef.current?.executeCommand("hideVirtualKeyboard");
       mfRef.current = null;
       if (host) host.innerHTML = "";
+      window.mathVirtualKeyboard?.hide();
     };
     // Mount once per panel open; parent remounts with key when needed.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -79,14 +81,6 @@ export function EquationEditor({
   useEffect(() => {
     setDisplay(initialDisplay);
   }, [initialDisplay]);
-
-  function applySnippet(latex: string) {
-    const mf = mfRef.current;
-    if (!mf) return;
-    mf.value = latex;
-    setLatexDraft(latex);
-    mf.focus();
-  }
 
   function syncFromLatexInput(next: string) {
     setLatexDraft(next);
@@ -102,40 +96,28 @@ export function EquationEditor({
   }
 
   return (
-    <div className="space-y-3 border-b border-zinc-200 bg-sky-50 px-3 py-3">
+    <div className="space-y-3 border-b border-[#d7e4f4] bg-[#f3f7fc] px-3 py-3">
       <div>
-        <p className="text-xs font-semibold text-zinc-800">
+        <p className="text-xs font-semibold text-[#163a6b]">
           {editing ? "Edit equation" : "Insert equation"}
         </p>
-        <p className="mt-0.5 text-[11px] text-zinc-600">
-          Tap a template, then edit in the box (like Word). Click Insert when
-          done.
+        <p className="mt-0.5 text-[11px] leading-5 text-[#3d5a80]">
+          Use the math keyboard: <strong>123</strong> for numbers and ÷
+          (fraction), <strong>∞/=C</strong> for integral, limit, and root,{" "}
+          <strong>abc</strong> for letters, <strong>αβγ</strong> for Greek.
+          Click Insert when done.
         </p>
-      </div>
-
-      <div className="flex flex-wrap gap-1.5">
-        {MATH_SNIPPETS.map((s) => (
-          <button
-            key={s.id}
-            type="button"
-            onMouseDown={(e) => e.preventDefault()}
-            onClick={() => applySnippet(s.latex)}
-            className="rounded-full border border-sky-300 bg-white px-2.5 py-1 text-[11px] font-medium text-sky-950 hover:bg-sky-100"
-          >
-            {s.label}
-          </button>
-        ))}
       </div>
 
       <div
         ref={hostRef}
-        className="rounded border border-zinc-300 bg-white shadow-sm"
+        className="overflow-hidden rounded-xl border border-[#c9d7ea] bg-white shadow-sm"
       />
       {!ready ? (
         <p className="text-xs text-zinc-500">Loading equation editor…</p>
       ) : null}
 
-      <label className="flex items-center gap-2 text-xs text-zinc-700">
+      <label className="flex items-center gap-2 text-xs text-[#334155]">
         <input
           type="checkbox"
           checked={display}
@@ -147,14 +129,14 @@ export function EquationEditor({
       <div>
         <button
           type="button"
-          className="text-[11px] text-sky-800 underline"
+          className="text-[11px] font-semibold text-[#1e4d8c] underline"
           onClick={() => setShowLatex((v) => !v)}
         >
           {showLatex ? "Hide LaTeX" : "Show LaTeX (advanced)"}
         </button>
         {showLatex ? (
           <textarea
-            className="mt-1 w-full rounded border border-zinc-300 bg-white px-2 py-1.5 font-mono text-xs"
+            className="mt-1 w-full rounded-lg border border-[#d7d0c2] bg-white px-2 py-1.5 font-mono text-xs"
             rows={2}
             value={latexDraft}
             onChange={(e) => syncFromLatexInput(e.target.value)}
@@ -165,14 +147,14 @@ export function EquationEditor({
       <div className="flex gap-2">
         <button
           type="button"
-          className="rounded bg-zinc-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-zinc-800"
+          className="ui-btn-primary px-3 py-1.5 text-xs"
           onClick={handleInsert}
         >
           {editing ? "Update" : "Insert"}
         </button>
         <button
           type="button"
-          className="rounded border border-zinc-300 bg-white px-3 py-1.5 text-xs hover:bg-zinc-50"
+          className="ui-btn-ghost px-3 py-1.5 text-xs"
           onClick={onCancel}
         >
           Cancel

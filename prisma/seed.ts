@@ -8,22 +8,33 @@ async function main() {
   const password = process.env.SEED_PASSWORD || "instructor123";
   const passwordHash = await bcrypt.hash(password, 10);
 
-  const user = await prisma.user.upsert({
-    where: { email },
-    update: { passwordHash },
-    create: {
-      email,
-      passwordHash,
-      name: "Instructor",
-      profile: {
-        create: {
-          academyName: "",
-          phone1: "",
-          profileComplete: false,
+  const existing = await prisma.user.findUnique({ where: { email } });
+  const user = existing
+    ? await prisma.user.update({
+        where: { email },
+        data: { passwordHash, name: existing.name || "Instructor" },
+      })
+    : await prisma.user.create({
+        data: {
+          email,
+          passwordHash,
+          name: "Instructor",
         },
-      },
-    },
+      });
+
+  const profile = await prisma.profile.findUnique({
+    where: { userId: user.id },
   });
+  if (!profile) {
+    await prisma.profile.create({
+      data: {
+        userId: user.id,
+        academyName: "",
+        phone1: "",
+        profileComplete: false,
+      },
+    });
+  }
 
   console.log(`Seeded instructor: ${user.email}`);
   console.log(`Password: ${password}`);

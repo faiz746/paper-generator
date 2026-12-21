@@ -34,24 +34,24 @@ export function LoginForm() {
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       {error ? (
-        <p className="rounded border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+        <p className="ui-alert border border-red-200 bg-red-50 text-red-700">
           {error}
         </p>
       ) : null}
-      <label className="block text-sm font-medium text-zinc-700">
+      <label className="ui-label">
         Email
         <input
-          className="mt-1 w-full rounded border border-zinc-300 px-3 py-2"
+          className="ui-input"
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           required
         />
       </label>
-      <label className="block text-sm font-medium text-zinc-700">
+      <label className="ui-label">
         Password
         <input
-          className="mt-1 w-full rounded border border-zinc-300 px-3 py-2"
+          className="ui-input"
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
@@ -61,7 +61,7 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={loading}
-        className="w-full rounded bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-zinc-800 disabled:opacity-60"
+        className="ui-btn-primary w-full"
       >
         {loading ? "Signing in…" : "Sign in"}
       </button>

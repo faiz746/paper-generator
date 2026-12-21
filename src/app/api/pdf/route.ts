@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { paperInputSchema } from "@/lib/paper-schema";
-import { getProfileForUser } from "@/lib/profile";
+import { getProfileForUser, logoDataUrlForProfile } from "@/lib/profile";
 import { htmlToPdf } from "@/lib/pdf";
 import { renderPaperHtml } from "@/lib/render-paper-html";
 
@@ -47,6 +47,7 @@ export async function POST(req: Request) {
     branding: {
       academyName: profile.academyName,
       logoPath: profile.logoPath,
+      logoDataUrl: logoDataUrlForProfile(profile),
       phone1: profile.phone1,
       phone2: profile.phone2,
     },

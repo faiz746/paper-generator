@@ -1,11 +1,8 @@
 import fs from "fs";
-import { MATH_SNIPPETS } from "../src/lib/math-snippets";
 import { renderPaperHtml } from "../src/lib/render-paper-html";
 import { htmlToPdf } from "../src/lib/pdf";
 
 async function main() {
-  const byId = Object.fromEntries(MATH_SNIPPETS.map((s) => [s.id, s.latex]));
-
   const html = renderPaperHtml({
     branding: {
       academyName: "STARS ACADEMY",
@@ -19,21 +16,21 @@ async function main() {
     testTime: "30 Mins",
     mcqs: [
       {
-        text: `<p>Evaluate <span data-math-inline="" data-latex="${byId.integral.replace(/\\/g, "\\\\")}">x</span></p>`,
+        text: String.raw`Evaluate $\int_{a}^{b} f(x)\,dx$`,
         options: [
-          `<p><span data-math-inline="" data-latex="${byId.fraction.replace(/\\/g, "\\\\")}">f</span></p>`,
-          `<p><span data-math-inline="" data-latex="${byId.derivative.replace(/\\/g, "\\\\")}">d</span></p>`,
-          `<p><span data-math-inline="" data-latex="${byId.sqrt.replace(/\\/g, "\\\\")}">s</span></p>`,
-          `<p><span data-math-inline="" data-latex="${byId.limit.replace(/\\/g, "\\\\")}">l</span></p>`,
+          String.raw`$\frac{a}{b}$`,
+          String.raw`$\frac{dy}{dx}$`,
+          String.raw`$\sqrt{x}$`,
+          String.raw`$\lim_{x \to 0} f(x)$`,
         ],
       },
     ],
     subjective: [
       {
-        text: `<p>Write the matrix <span data-math-inline="" data-latex="${byId.matrix.replace(/\\/g, "\\\\")}">m</span></p>`,
+        text: String.raw`Matrix: $$\begin{pmatrix} a & b \\ c & d \end{pmatrix}$$`,
         parts: [
           {
-            text: `<p>Balance <span data-math-inline="" data-latex="${byId.chemistry.replace(/\\/g, "\\\\")}">c</span></p>`,
+            text: String.raw`Chemistry: $2\mathrm{H}_{2} + \mathrm{O}_{2} \longrightarrow 2\mathrm{H}_{2}\mathrm{O}$`,
           },
         ],
         blankLines: 3,
@@ -41,47 +38,9 @@ async function main() {
     ],
   });
 
-  // Prefer building nodes via renderRichHtml path with proper attrs (no double-escape mess)
-  const html2 = renderPaperHtml({
-    branding: {
-      academyName: "STARS ACADEMY",
-      logoPath: "/assets/sample-logo.png",
-      phone1: "0342-5508386",
-      phone2: null,
-    },
-    className: "10",
-    subject: "Math",
-    sessionLabel: "Winter Session 2026-27",
-    testTime: "30 Mins",
-    mcqs: [
-      {
-        text: `Evaluate $${byId.integral}$`,
-        options: [
-          `$${byId.fraction}$`,
-          `$${byId.derivative}$`,
-          `$${byId.sqrt}$`,
-          `$${byId.limit}$`,
-        ],
-      },
-    ],
-    subjective: [
-      {
-        text: `Matrix: $$${byId.matrix}$$`,
-        parts: [{ text: `Chemistry: $${byId.chemistry}$` }],
-        blankLines: 3,
-      },
-    ],
-  });
-
-  void html;
-  const pdf = await htmlToPdf(html2);
+  const pdf = await htmlToPdf(html);
   fs.writeFileSync("output-snippets-smoke.pdf", pdf);
-  console.log(
-    "snippets pdf ok",
-    pdf.length,
-    "count",
-    MATH_SNIPPETS.length
-  );
+  console.log("keyboard-style math pdf ok", pdf.length);
 }
 
 main().catch((e) => {

@@ -5,6 +5,7 @@ import {
   ensureProfile,
   getProfileForUser,
   isProfileComplete,
+  toPublicProfile,
 } from "@/lib/profile";
 
 export async function GET() {
@@ -14,7 +15,7 @@ export async function GET() {
   }
   await ensureProfile(session.user.id);
   const profile = await getProfileForUser(session.user.id);
-  return NextResponse.json(profile);
+  return NextResponse.json(profile ? toPublicProfile(profile) : null);
 }
 
 export async function PUT(req: Request) {
@@ -53,5 +54,5 @@ export async function PUT(req: Request) {
     include: { sessions: { orderBy: { createdAt: "asc" } } },
   });
 
-  return NextResponse.json(updated);
+  return NextResponse.json(toPublicProfile(updated));
 }

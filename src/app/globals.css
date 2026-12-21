@@ -1,8 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --navy: #1e4d8c;
+  --navy-deep: #163a6b;
+  --gold: #c9a227;
+  --ink: #1c2430;
+  --muted: #5c6778;
+  --paper: #f6f1e7;
+  --card: #fffcf7;
+  --line: #e4dccb;
+  --background: var(--paper);
+  --foreground: var(--ink);
 }
 
 @theme inline {
@@ -12,17 +20,106 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body {
+  background:
+    radial-gradient(1200px 500px at 10% -10%, rgba(30, 77, 140, 0.12), transparent 55%),
+    radial-gradient(900px 400px at 100% 0%, rgba(201, 162, 39, 0.1), transparent 50%),
+    var(--paper);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), "Segoe UI", sans-serif;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.ui-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  box-shadow: 0 10px 30px rgba(22, 58, 107, 0.06);
+}
+
+.ui-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.ui-input {
+  margin-top: 0.4rem;
+  width: 100%;
+  border: 1px solid #d7d0c2;
+  background: #fff;
+  border-radius: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.ui-input:focus {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(30, 77, 140, 0.16);
+}
+
+.ui-input-sm {
+  width: 8rem;
+  max-width: 100%;
+}
+
+.ui-btn,
+.ui-btn-primary,
+.ui-btn-ghost,
+.ui-btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  padding: 0.65rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.15s;
+}
+
+.ui-btn-primary {
+  background: var(--navy);
+  color: #fff;
+}
+
+.ui-btn-primary:hover {
+  background: var(--navy-deep);
+}
+
+.ui-btn-primary:disabled,
+.ui-btn-ghost:disabled {
+  opacity: 0.55;
+}
+
+.ui-btn-ghost {
+  border: 1px solid #d7d0c2;
+  background: #fff;
+  color: var(--ink);
+}
+
+.ui-btn-ghost:hover {
+  background: #f8f4ec;
+}
+
+.ui-btn-danger {
+  color: #b42318;
+  padding: 0.35rem 0.55rem;
+  font-size: 0.8125rem;
+}
+
+.ui-alert {
+  border-radius: 0.85rem;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.875rem;
+}
+
+.ui-section-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
 /* TipTap editor */

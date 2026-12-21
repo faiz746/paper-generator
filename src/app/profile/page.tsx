@@ -1,7 +1,11 @@
 import { redirect } from "next/navigation";
 import { ProfileForm } from "@/components/forms/ProfileForm";
 import { auth } from "@/lib/auth";
-import { ensureProfile, getProfileForUser } from "@/lib/profile";
+import {
+  ensureProfile,
+  getProfileForUser,
+  logoSrcForProfile,
+} from "@/lib/profile";
 
 export default async function ProfilePage() {
   const session = await auth();
@@ -14,20 +18,23 @@ export default async function ProfilePage() {
   return (
     <div className="mx-auto max-w-2xl space-y-4">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">
-          Branding profile
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#1e4d8c]">
+          Branding
+        </p>
+        <h1 className="mt-1 text-3xl font-semibold tracking-tight">
+          Academy profile
         </h1>
-        <p className="mt-1 text-sm text-zinc-600">
+        <p className="mt-2 text-sm text-[var(--muted)]">
           Logo, academy name, phones, and sessions used on every paper.
         </p>
       </div>
-      <div className="rounded-xl border border-zinc-200 bg-white p-6">
+      <div className="ui-card p-6">
         <ProfileForm
           initial={{
             academyName: profile.academyName,
             phone1: profile.phone1,
             phone2: profile.phone2 || "",
-            logoPath: profile.logoPath,
+            logoPath: logoSrcForProfile(profile),
             sessions: profile.sessions,
             profileComplete: profile.profileComplete,
           }}

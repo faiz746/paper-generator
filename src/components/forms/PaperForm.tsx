@@ -121,37 +121,35 @@ export function PaperForm({ sessions }: Props) {
   return (
     <form onSubmit={onSubmit} className="space-y-8">
       {error ? (
-        <p className="rounded border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+        <p className="ui-alert border border-red-200 bg-red-50 text-red-700">
           {error}
         </p>
       ) : null}
 
       <section className="grid gap-4 sm:grid-cols-2">
-        <h2 className="sm:col-span-2 text-lg font-semibold text-zinc-900">
-          Paper details
-        </h2>
-        <label className="block text-sm font-medium text-zinc-700">
+        <h2 className="ui-section-title sm:col-span-2">Paper details</h2>
+        <label className="ui-label">
           Class
           <input
-            className="mt-1 w-full rounded border border-zinc-300 px-3 py-2"
+            className="ui-input"
             value={className}
             onChange={(e) => setClassName(e.target.value)}
             required
           />
         </label>
-        <label className="block text-sm font-medium text-zinc-700">
+        <label className="ui-label">
           Subject
           <input
-            className="mt-1 w-full rounded border border-zinc-300 px-3 py-2"
+            className="ui-input"
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
             required
           />
         </label>
-        <label className="block text-sm font-medium text-zinc-700">
+        <label className="ui-label">
           Session
           <select
-            className="mt-1 w-full rounded border border-zinc-300 px-3 py-2"
+            className="ui-input"
             value={sessionLabel}
             onChange={(e) => setSessionLabel(e.target.value)}
             required
@@ -163,10 +161,10 @@ export function PaperForm({ sessions }: Props) {
             ))}
           </select>
         </label>
-        <label className="block text-sm font-medium text-zinc-700">
+        <label className="ui-label">
           Test time
           <input
-            className="mt-1 w-full rounded border border-zinc-300 px-3 py-2"
+            className="ui-input"
             value={testTime}
             onChange={(e) => setTestTime(e.target.value)}
             required
@@ -174,24 +172,22 @@ export function PaperForm({ sessions }: Props) {
         </label>
       </section>
 
-      <section className="rounded border border-sky-200 bg-sky-50 px-3 py-2 text-sm text-sky-950">
-        <p className="font-medium">Typing &amp; equations</p>
-        <p className="mt-1">
+      <section className="rounded-2xl border border-[#d7e4f4] bg-[#f3f7fc] px-4 py-3 text-sm text-[#163a6b]">
+        <p className="font-semibold">Typing &amp; equations</p>
+        <p className="mt-1 leading-6">
           Use the toolbar for bold, italic, underline, and sub/superscript.
-          Click <strong>Equation</strong> to open a visual builder (like Word):
-          pick a template (fraction, integral, matrix, chemistry), edit it on
-          screen, then Insert. Double-click an existing formula to edit it.
+          Click <strong>Equation</strong> and use the math keyboard to build
+          formulas (÷ for fraction, integral, root, Greek, and more), then
+          Insert. Double-click an existing formula to edit it.
         </p>
       </section>
 
       <section className="space-y-4">
-        <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-zinc-900">
-            Section A — MCQs
-          </h2>
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="ui-section-title">Section A — MCQs</h2>
           <button
             type="button"
-            className="rounded border border-zinc-300 px-3 py-1.5 text-sm hover:bg-zinc-50"
+            className="ui-btn-ghost px-3 py-1.5 text-sm"
             onClick={() => setMcqs((m) => [...m, emptyMcq()])}
           >
             Add MCQ
@@ -200,13 +196,13 @@ export function PaperForm({ sessions }: Props) {
         {mcqs.map((q, i) => (
           <div
             key={`mcq-${i}`}
-            className="space-y-3 rounded border border-zinc-200 p-4"
+            className="space-y-3 rounded-2xl border border-[var(--line)] bg-white p-4"
           >
             <div className="flex items-center justify-between">
-              <p className="text-sm font-semibold text-zinc-800">MCQ {i + 1}</p>
+              <p className="text-sm font-semibold text-[#163a6b]">MCQ {i + 1}</p>
               <button
                 type="button"
-                className="text-sm text-red-600 hover:underline"
+                className="ui-btn-danger"
                 onClick={() => setMcqs((m) => m.filter((_, idx) => idx !== i))}
               >
                 Remove
@@ -217,10 +213,10 @@ export function PaperForm({ sessions }: Props) {
               onChange={(html) => updateMcq(i, { text: html })}
               placeholder="Question text"
             />
-            <div className="grid gap-2 sm:grid-cols-2">
+            <div className="grid gap-3 sm:grid-cols-2">
               {(["A", "B", "C", "D"] as const).map((label, oi) => (
-                <div key={label} className="space-y-1">
-                  <p className="text-xs font-medium text-zinc-600">
+                <div key={label} className="space-y-1.5">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-[#5c6778]">
                     Option {label}
                   </p>
                   <RichTextEditor
@@ -237,13 +233,11 @@ export function PaperForm({ sessions }: Props) {
       </section>
 
       <section className="space-y-4">
-        <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-zinc-900">
-            Subjective questions
-          </h2>
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="ui-section-title">Subjective questions</h2>
           <button
             type="button"
-            className="rounded border border-zinc-300 px-3 py-1.5 text-sm hover:bg-zinc-50"
+            className="ui-btn-ghost px-3 py-1.5 text-sm"
             onClick={() => setSubjective((s) => [...s, emptySubjective()])}
           >
             Add question
@@ -252,15 +246,15 @@ export function PaperForm({ sessions }: Props) {
         {subjective.map((q, i) => (
           <div
             key={`subj-${i}`}
-            className="space-y-3 rounded border border-zinc-200 p-4"
+            className="space-y-3 rounded-2xl border border-[var(--line)] bg-white p-4"
           >
             <div className="flex items-center justify-between">
-              <p className="text-sm font-semibold text-zinc-800">
+              <p className="text-sm font-semibold text-[#163a6b]">
                 Question {i + 1}
               </p>
               <button
                 type="button"
-                className="text-sm text-red-600 hover:underline"
+                className="ui-btn-danger"
                 onClick={() =>
                   setSubjective((s) => s.filter((_, idx) => idx !== i))
                 }
@@ -273,12 +267,12 @@ export function PaperForm({ sessions }: Props) {
               onChange={(html) => updateSubjective(i, { text: html })}
               placeholder="Question text (optional if using parts only)"
             />
-            <label className="block text-sm font-medium text-zinc-700">
+            <label className="ui-label">
               Blank lines (shared for all parts)
               <input
                 type="number"
                 min={0}
-                className="mt-1 w-32 rounded border border-zinc-300 px-3 py-2"
+                className="ui-input ui-input-sm"
                 value={q.blankLines}
                 onChange={(e) =>
                   updateSubjective(i, {
@@ -290,10 +284,10 @@ export function PaperForm({ sessions }: Props) {
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <p className="text-sm font-medium text-zinc-700">Sub-parts</p>
+                <p className="ui-label">Sub-parts</p>
                 <button
                   type="button"
-                  className="text-sm text-zinc-700 hover:underline"
+                  className="text-sm font-semibold text-[#1e4d8c] hover:underline"
                   onClick={() =>
                     updateSubjective(i, {
                       parts: [...(q.parts || []), { text: "" }],
@@ -304,9 +298,9 @@ export function PaperForm({ sessions }: Props) {
                 </button>
               </div>
               {(q.parts || []).map((p, pi) => (
-                <div key={pi} className="flex gap-2 items-start">
-                  <span className="mt-3 w-6 text-sm font-semibold">
-                    {String.fromCharCode(97 + pi)}.
+                <div key={pi} className="flex items-start gap-2">
+                  <span className="mt-3 flex h-7 w-7 items-center justify-center rounded-full bg-[#eef3fa] text-sm font-semibold text-[#1e4d8c]">
+                    {String.fromCharCode(97 + pi)}
                   </span>
                   <div className="flex-1">
                     <RichTextEditor
@@ -322,7 +316,7 @@ export function PaperForm({ sessions }: Props) {
                   </div>
                   <button
                     type="button"
-                    className="mt-2 text-sm text-red-600"
+                    className="ui-btn-danger mt-2"
                     onClick={() => {
                       const parts = (q.parts || []).filter(
                         (_, idx) => idx !== pi
@@ -339,22 +333,27 @@ export function PaperForm({ sessions }: Props) {
         ))}
       </section>
 
-      <div className="flex flex-wrap gap-3">
-        <button
-          type="button"
-          disabled={busy !== null}
-          onClick={() => submit("preview")}
-          className="rounded border border-zinc-300 px-4 py-2.5 text-sm font-medium hover:bg-zinc-50 disabled:opacity-60"
-        >
-          {busy === "preview" ? "Opening…" : "Preview"}
-        </button>
-        <button
-          type="submit"
-          disabled={busy !== null}
-          className="rounded bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-zinc-800 disabled:opacity-60"
-        >
-          {busy === "pdf" ? "Generating PDF…" : "Download PDF"}
-        </button>
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--line)] bg-white px-4 py-3">
+        <p className="text-sm text-[var(--muted)]">
+          Preview first, then download the print-ready PDF.
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <button
+            type="button"
+            disabled={busy !== null}
+            onClick={() => submit("preview")}
+            className="ui-btn-ghost"
+          >
+            {busy === "preview" ? "Opening…" : "Preview"}
+          </button>
+          <button
+            type="submit"
+            disabled={busy !== null}
+            className="ui-btn-primary"
+          >
+            {busy === "pdf" ? "Generating PDF…" : "Download PDF"}
+          </button>
+        </div>
       </div>
     </form>
   );

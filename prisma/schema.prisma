@@ -3,12 +3,12 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "mongodb"
   url      = env("DATABASE_URL")
 }
 
 model User {
-  id           String   @id @default(cuid())
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
   email        String   @unique
   passwordHash String
   name         String?
@@ -19,11 +19,13 @@ model User {
 }
 
 model Profile {
-  id              String          @id @default(cuid())
-  userId          String          @unique
+  id              String          @id @default(auto()) @map("_id") @db.ObjectId
+  userId          String          @unique @db.ObjectId
   user            User            @relation(fields: [userId], references: [id], onDelete: Cascade)
   academyName     String          @default("")
   logoPath        String?
+  logoMime        String?
+  logoData        Bytes?
   phone1          String          @default("")
   phone2          String?
   profileComplete Boolean         @default(false)
@@ -33,16 +35,16 @@ model Profile {
 }
 
 model SessionOption {
-  id        String   @id @default(cuid())
-  profileId String
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  profileId String   @db.ObjectId
   profile   Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
   label     String
   createdAt DateTime @default(now())
 }
 
 model Paper {
-  id             String   @id @default(cuid())
-  userId         String
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId         String   @db.ObjectId
   user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   className      String
   subject        String

@@ -69,8 +69,11 @@ export function renderPaperHtml(args: RenderPaperArgs): string {
   const katexBaseHref = `file:///${katexDist}/`;
 
   const logoRel =
-    args.branding.logoPath?.replace(/^\//, "") || "assets/sample-logo.png";
+    args.branding.logoPath && !args.branding.logoPath.startsWith("/api/")
+      ? args.branding.logoPath.replace(/^\//, "")
+      : "assets/sample-logo.png";
   const logoData =
+    args.branding.logoDataUrl ||
     fileToDataUrl(resolvePublic(logoRel)) ||
     fileToDataUrl(resolvePublic("assets/sample-logo.png")) ||
     "";

@@ -51,6 +51,7 @@ export type PaperInput = z.infer<typeof paperInputSchema>;
 export type Branding = {
   academyName: string;
   logoPath: string | null;
+  logoDataUrl?: string | null;
   phone1: string;
   phone2: string | null;
 };
